@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expedición Biogeografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#26324a;--coral:#ff6b6b;--sky:#339af0;--sun:#ffc233;--leaf:#2f9e6b;--grape:#845ef7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff6dc,#e6f7ff 55%,#f1e9ff);background-attachment:fixed}
+h1,h2,h3,.hud b{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:.2em 0}
+#app{max-width:760px;margin:0 auto;padding:14px}
+.fl{position:fixed;font-size:34px;opacity:.22;pointer-events:none;animation:fl 14s ease-in-out infinite alternate;z-index:0}
+@keyframes fl{to{transform:translateY(-40px) rotate(14deg)}}
+.card{position:relative;z-index:1;background:#fff;border-radius:26px;padding:20px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.hud{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:8px 14px}
+.hud span{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.hud b{font-size:18px}
+button{font:inherit;cursor:pointer}
+.go{background:var(--leaf);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 22px;font-family:'Baloo 2',sans-serif;font-size:20px;box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.go.alt{background:var(--sky)}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;margin:6px 0 12px;background:#fffdf5}
+.hero{font-size:clamp(34px,9vw,54px);line-height:1}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.mod{position:relative;z-index:1;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.mod i{font-size:34px;font-style:normal}
+.mod.lock{opacity:.45;cursor:not-allowed}
+.mod.done{background:#e8fbef}
+.pp{padding:10px 14px;margin:8px 0;border-radius:14px;border-left:8px solid #dde;font-size:18px;line-height:1.5;transition:.3s}
+.pp.on{background:#fff4c9;border-color:var(--sun);transform:scale(1.015)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tag{font-weight:700;color:var(--grape)}
+.bar{height:14px;border-radius:9px;background:#e9ecf5;border:2px solid var(--ink);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--sun)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.op{border:3px solid var(--ink);border-radius:18px;padding:16px 12px;font-size:18px;font-weight:700;color:#fff;text-align:left;box-shadow:0 5px 0 var(--ink);min-height:84px}
+.op b{font-size:22px;margin-right:6px}
+.c0{background:var(--coral)}.c1{background:var(--sky)}.c2{background:#e8a800;color:var(--ink)}.c3{background:var(--leaf)}
+.op.bad{opacity:.35}.op.good{outline:5px solid var(--ink)}
+.opts.n2 .op{min-height:100px;font-size:22px}
+.fb{margin-top:14px;padding:14px;border-radius:16px;font-size:17px;border:3px dashed var(--ink)}
+.fb.ok{background:#e8fbef}.fb.no{background:#ffe9e9}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mb{display:block;width:100%;margin-bottom:10px;border:3px solid var(--ink);border-radius:14px;padding:12px;background:#fff;font-weight:700;color:var(--ink);font-size:16px}
+.mb.l{background:#eaf4ff}.mb.sel{background:var(--sun)}.mb.ok{background:#b8f0cc;opacity:.8;cursor:default}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pp .4s}@keyframes pp{50%{transform:scale(1.25)}}
+.cf{position:fixed;top:-20px;font-size:26px;z-index:20;pointer-events:none;animation:cf 2.4s linear forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(500deg)}}
+#mu{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#fff;border:3px solid var(--ink);border-radius:50%;width:52px;height:52px;font-size:22px}
+.big{font-size:56px}
+body{background:linear-gradient(135deg,#ffe3ec,#fff3c4 30%,#d9f7e6 60%,#d6ecff 85%,#eadcff);background-attachment:fixed}
+.ban{margin:-20px -20px 14px;padding:14px 18px;border-radius:23px 23px 0 0;color:#fff;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ban h2,.ban b{margin:0;color:#fff;font-family:'Baloo 2',sans-serif;font-size:22px;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.ban span{font-size:30px;letter-spacing:4px}
+.pi{font-size:36px;float:left;margin-right:12px;line-height:1}
+.pp{overflow:hidden}
+.qi{font-size:68px;text-align:center;line-height:1;margin:6px 0;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.hud span:nth-child(1){background:#ffe3ec}.hud span:nth-child(2){background:#fff3c4}.hud span:nth-child(3){background:#ffe0cc}
+.bar i{background:linear-gradient(90deg,#ff6b6b,#ffc233,#2f9e6b)}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 14px}
+.av{font-size:34px;padding:6px 0;background:#fff;border:3px solid var(--ink);border-radius:16px;transition:transform .1s}
+.av:hover{transform:scale(1.1) rotate(-4deg)}
+.av.sel{background:var(--sun);box-shadow:0 4px 0 var(--ink);transform:scale(1.12)}
+@media (max-width:520px){.avs{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.opts,.mt{grid-template-columns:1fr}.op{min-height:64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="hud"></div><div id="app"></div><button id="mu" title="Música">🎵</button>
+<script>
+const M=[
+{i:'🔬',t:'¿Qué es la biogeografía?',th:['La biogeografía es la ciencia que estudia la distribución geográfica de los seres vivos sobre la Tierra, y los factores ambientales, históricos, geológicos y evolutivos que la explican.','Gracias a ella entendemos por qué los cactus viven en zonas áridas, los jaguares en los trópicos de América, los flamencos andinos en humedales de altura y los osos polares en el Ártico.','Idea clave: la distribución de los organismos no es casual. Resulta de las condiciones ambientales, la historia evolutiva y la capacidad de dispersión de cada especie.','Sirve para identificar regiones de alta biodiversidad, explicar especies endémicas, ver los efectos del cambio climático y definir áreas prioritarias de conservación.'],
+q:[{k:'tf',q:'La distribución de los seres vivos en el planeta es producto del azar.',a:false,e:'No es casual: depende del ambiente, la historia evolutiva y la dispersión.'},
+{k:'mc',q:'¿Qué estudia la biogeografía?',o:['La distribución geográfica de los seres vivos','La estructura interna de las células','La composición química de los alimentos','El movimiento de los planetas'],a:0,e:'Estudia dónde viven los organismos y por qué.'},
+{k:'mc',q:'¿Para qué sirve la biogeografía en la conservación?',o:['Identificar áreas prioritarias para conservar','Aumentar el tráfico de fauna','Fabricar fertilizantes','Medir la salinidad del mar'],a:0,e:'Permite ubicar zonas con alta biodiversidad que hay que proteger.'}]},
+{i:'🌿',t:'Ramas de la biogeografía',th:['Fitogeografía: estudia la distribución de las plantas y las comunidades vegetales, como los bosques amazónicos, los queñuales andinos o los cactus de zonas áridas.','Zoogeografía: estudia la distribución de los animales, como el jaguar en Sudamérica, el cóndor andino o los delfines de río amazónicos.','Biogeografía histórica: investiga cómo eventos geológicos, climáticos y evolutivos del pasado explican la distribución actual. Por ejemplo, el surgimiento de los Andes.','Biogeografía ecológica: analiza cómo factores actuales, como temperatura, agua, altitud y suelo, determinan qué especies pueden vivir en un lugar.'],
+q:[{k:'mt',q:'Relaciona cada rama con lo que estudia',p:[['Fitogeografía','Distribución de las plantas'],['Zoogeografía','Distribución de los animales'],['Biogeografía histórica','Eventos geológicos del pasado'],['Biogeografía ecológica','Temperatura y humedad actuales']]},
+{k:'mc',q:'El surgimiento de los Andes y la diversificación de especies lo estudia la…',o:['Biogeografía histórica','Fitogeografía','Zoogeografía','Citología'],a:0,e:'Explica el presente a partir de eventos del pasado.'},
+{k:'mc',q:'¿Qué rama estudia la distribución del cóndor andino?',o:['Zoogeografía','Fitogeografía','Biogeografía ecológica','Geología'],a:0,e:'El cóndor es un animal: zoogeografía.'}]},
+{i:'🌡️',t:'Factores que determinan la distribución',th:['Factores abióticos: componentes físicos y químicos como temperatura, agua, luz solar, altitud, suelo y salinidad.','Factores bióticos: relaciones entre organismos, como competencia, depredación, parasitismo y mutualismo.','Factores históricos y geológicos: formación de montañas, separación de continentes, glaciaciones, cambios del nivel del mar y extinción de especies.','En el altiplano boliviano, el frío, la altitud y la radiación solar intensa limitan qué especies pueden vivir allí.'],
+q:[{k:'mc',q:'Una planta no crece porque el suelo tiene demasiada sal. ¿Qué factor interviene?',o:['Abiótico (salinidad)','Biótico (competencia)','Histórico (glaciación)','Biótico (mutualismo)'],a:0,e:'La sal es un factor físico-químico, es decir, abiótico.'},
+{k:'mc',q:'Dos aves pelean por los mismos sitios de anidación. Es un caso de…',o:['Competencia','Mutualismo','Salinidad','Altitud'],a:0,e:'Compiten por un recurso limitado: espacio.'},
+{k:'tf',q:'La elevación de una cordillera es un factor geológico que puede cambiar la distribución de las especies.',a:true,e:'Las montañas crean nuevos climas y barreras.'}]},
+{i:'🦜',t:'Distribución de los seres vivos',th:['Cosmopolita: la especie ocupa regiones muy amplias del planeta, como la rata parda, extendida por la actividad humana.','Endémica: la especie está restringida naturalmente a una región. La paraba barba azul es endémica de los Llanos de Moxos, en Bolivia.','Discontinua o disyunta: la especie ocupa regiones separadas por grandes distancias, sin continuidad entre ellas.','Restringida: ocupa un territorio pequeño por sus requerimientos ecológicos o por barreras geográficas. Una especie endémica no siempre está amenazada, pero si su área es muy pequeña, es muy vulnerable a la destrucción de su hábitat.'],
+q:[{k:'mt',q:'Relaciona el tipo de distribución',p:[['Endémica','Vive solo en una región'],['Cosmopolita','Ocupa regiones muy amplias'],['Disyunta','Áreas separadas por grandes distancias'],['Restringida','Territorio relativamente pequeño']]},
+{k:'mc',q:'La paraba barba azul es endémica de…',o:['Los Llanos de Moxos','El Chaco','El Altiplano','Los Yungas'],a:0,e:'Solo vive de forma natural en los Llanos de Moxos.'},
+{k:'tf',q:'Toda especie endémica está en peligro de extinción.',a:false,e:'No necesariamente, pero si su área es muy pequeña es más vulnerable.'}]},
+{i:'🏜️',t:'Biomas y regiones',th:['Un bioma es una gran unidad ecológica con un clima y comunidades de plantas y animales adaptadas a él.','Selva tropical: cálida, muy lluviosa y con enorme diversidad. Sabana: pastizales con árboles dispersos y estaciones húmeda y seca. Desierto: muy poca lluvia y plantas que conservan agua.','Pradera: dominan las hierbas. Tundra: frío extremo y vegetación pequeña. Bosque templado: estaciones bien diferenciadas.','Bioma no es lo mismo que ecosistema: el bioma es una gran unidad regional que puede contener muchos ecosistemas, como bosques inundables y humedales dentro de la selva.'],
+q:[{k:'mt',q:'Relaciona cada bioma con su característica',p:[['Selva tropical','Cálida, lluviosa y muy diversa'],['Desierto','Precipitaciones muy escasas'],['Sabana','Pastizal con árboles dispersos'],['Tundra','Frío extremo y permafrost']]},
+{k:'mc',q:'¿Cuál afirmación es correcta?',o:['Un bioma puede contener muchos ecosistemas','Bioma y ecosistema son idénticos','Un ecosistema siempre es mayor que un bioma','El bioma se define solo por animales'],a:0,e:'El bioma es la unidad grande; los ecosistemas viven dentro.'},
+{k:'tf',q:'La selva tropical es un bioma.',a:true,e:'Y contiene bosques de tierra firme, inundables y humedales.'}]},
+{i:'🇧🇴',t:'Biogeografía de Bolivia',th:['Bolivia es megadiverso por su ubicación, los Andes, la cuenca amazónica, sus llanuras y la variedad de climas.','Amazonía: cálida y húmeda, con jaguar, delfín boliviano de río y parabas. Yungas: bosques nubosos en laderas andinas, con oso andino y gallito de las rocas.','Chaco: bosque seco con sequía marcada, con pecarí chaqueño, armadillos y puma. Cerrado y sabanas: pastizales con árboles dispersos y alternancia de estaciones.','Pantanal: humedal inundable con capibaras, caimanes y aves acuáticas. Altiplano y Puna: altura, frío y radiación intensa, con vicuña, suri, flamencos y vizcacha.'],
+q:[{k:'mt',q:'Relaciona cada región de Bolivia',p:[['Amazonía','Bosque tropical húmedo'],['Yungas','Bosques nubosos de laderas andinas'],['Chaco','Bosque seco con sequía'],['Pantanal','Humedal con inundaciones'],['Altiplano','Altura, frío y vicuñas']]},
+{k:'mc',q:'¿Dónde vive la vicuña?',o:['Altiplano y Puna','Pantanal','Amazonía','Chaco'],a:0,e:'Está adaptada a la altura, el frío y la radiación intensa.'},
+{k:'mc',q:'El oso andino y el gallito de las rocas habitan en…',o:['Los Yungas','El Chaco','El Pantanal','El Altiplano'],a:0,e:'Viven en los bosques nubosos de las laderas andinas.'}]},
+{i:'🛡️',t:'Biodiversidad y conservación',th:['La biodiversidad abarca tres niveles: diversidad genética, diversidad de especies y diversidad de ecosistemas.','Amenazas: deforestación, incendios, contaminación, tráfico de fauna, fragmentación de hábitats, cambio climático, especies invasoras y sobreexplotación.','Si un bosque se fragmenta, las poblaciones quedan aisladas, se reduce el intercambio genético y baja la diversidad genética.','Estrategias: áreas protegidas, restauración de ecosistemas, corredores biológicos, educación ambiental y aprovechamiento sostenible.'],
+q:[{k:'mc',q:'¿Cuál es una amenaza para la biodiversidad?',o:['Deforestación','Corredores biológicos','Áreas protegidas','Educación ambiental'],a:0,e:'Destruye los hábitats donde viven las especies.'},
+{k:'mc',q:'Al fragmentar un bosque, las poblaciones aisladas pierden…',o:['Intercambio genético','Altitud','Radiación solar','Salinidad'],a:0,e:'Menos intercambio genético significa menos diversidad genética.'},
+{k:'mc',q:'¿Qué ayuda a conectar fragmentos de hábitat?',o:['Corredores biológicos','Tráfico de fauna','Especies invasoras','Incendios'],a:0,e:'Permiten que los animales se desplacen entre fragmentos.'},
+{k:'tf',q:'Conservar la biodiversidad exige proteger también los hábitats.',a:true,e:'Sin hábitat no hay especies.'}]}];
+
+const $=s=>document.querySelector(s),app=$('#app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+const COL=['#ff6b6b','#2f9e6b','#339af0','#e8a800','#ff922b','#845ef7','#12b886'];
+const SC=['🌎🔭🦜🌵🐆','🌱🐾⛰️🔎','🌡️💧☀️🏔️🧂','🦜🐀📍🌐','🌴🌾🏜️🧊','🏔️🌳🐆🦙🐬','🌳🔥🦜🛡️'];
+const PI=[['🔬','🌵','💡','🛡️'],['🌿','🐆','⛰️','🌡️'],['🌡️','🤝','🏔️','🥶'],['🌐','🦜','🧩','📍'],['📦','🌴','🌾','🔀'],['🇧🇴','🐬','🐆','🦩'],['🧬','🔥','🧩','🌱']];
+const QI=[['🎲','🔬','🛡️'],['🧩','⛰️','🦅'],['🧂','🐦','🏔️'],['🧩','🦜','⚠️'],['🧩','📦','🌴'],['🗺️','🦙','🐻'],['🔥','✂️','🌉','🏞️']];
+M.forEach((m,i)=>m.q.forEach((q,j)=>q.im=QI[i][j]));
+let QS=[];const AV=['🦜','🐆','🦙','🐬','🦩','🐸','🦊','🐼','🦥','🐢','🦋','🐙'];
+const S={name:'',curso:'',pts:0,streak:0,best:0,done:[],cor:0,tot:0};
+let tm=null,reading=false,ri=0,AC=null,mg=null,muted=false,fg=null,mode='soft';
+
+['🦜','🌿','🐆','🦙','🌵','🐬','🏔️','🦩'].forEach((e,i)=>{const s=document.createElement('span');s.className='fl';s.textContent=e;s.style.cssText=`left:${8+i*12}%;top:${(i*37)%80+8}%;animation-delay:${-i*2}s`;document.body.prepend(s)});
+
+/* Música suave generada en el navegador */
+function music(){
+ if(AC)return;
+ AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.07;
+ const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=850;mg.connect(f);f.connect(AC.destination);
+ const CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];let k=0;
+ const pad=()=>{const t=AC.currentTime;CH[k++%4].forEach(fr=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+2);g.gain.linearRampToValueAtTime(0,t+7);o.connect(g);g.connect(mg);o.start(t);o.stop(t+7.2)})};
+ const padLoop=()=>{if(mode=='soft')pad()};padLoop();setInterval(padLoop,5000);
+ fg=AC.createGain();fg.gain.value=muted?0:.25;fg.connect(AC.destination);
+ const BR=60/126/4,P=[523.25,587.33,659.25,783.99,880],MEL=[0,-1,2,-1,4,2,-1,3,4,-1,2,1,0,-1,1,-1],CHS=[[261.63,329.63,392],[196,246.94,293.66],[220,261.63,329.63],[174.61,220,261.63]];
+ const N=(t,f,ty,d,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(fg);o.start(t);o.stop(t+d+.02);return o};
+ const nb=AC.createBuffer(1,Math.floor(AC.sampleRate*.05),AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ let nt=AC.currentTime+.1,st=0;
+ setInterval(()=>{if(nt<AC.currentTime)nt=AC.currentTime+.05;
+  while(nt<AC.currentTime+.25){
+   if(mode=='fun'){const s=st%16,bar=Math.floor(st/16)%4,ch=CHS[bar];
+    if(s%4==0){const o=N(nt,150,'sine',.18,.9);o.frequency.exponentialRampToValueAtTime(45,nt+.15)}
+    if(s%2==1){const h=AC.createBufferSource(),hg=AC.createGain(),hf=AC.createBiquadFilter();h.buffer=nb;hf.type='highpass';hf.frequency.value=7000;hg.gain.setValueAtTime(.35,nt);hg.gain.exponentialRampToValueAtTime(.001,nt+.05);h.connect(hf);hf.connect(hg);hg.connect(fg);h.start(nt)}
+    if([0,3,6,8,11,14].includes(s))N(nt,ch[0]/2,'triangle',.2,.6);
+    if(MEL[s]>=0)N(nt,P[MEL[s]]*(bar==3&&s>=8?2:1),'square',.13,.12);
+    if(s%4==2)ch.forEach(f=>N(nt,f,'sawtooth',.1,.04));
+   }
+   nt+=BR;st++}
+ },50);
+}
+$('#mu').onclick=()=>{music();muted=!muted;mg.gain.value=muted?0:.07;fg.gain.value=muted?0:.25;$('#mu').textContent=muted?'🔇':'🎵'};
+
+/* Voz */
+function stopV(){reading=false;try{speechSynthesis.cancel()}catch(e){}}
+function say(i,mi){
+ const n=M[mi].th.length;document.querySelectorAll('.pp').forEach((p,j)=>p.classList.toggle('on',j==i));
+ if(!reading||i>=n){reading=false;setBtn(false);return}
+ ri=i;const u=new SpeechSynthesisUtterance(M[mi].th[i]);u.lang='es-ES';u.rate=.92;u.pitch=1.05;
+ u.onend=()=>say(i+1,mi);u.onerror=()=>{};speechSynthesis.speak(u);
+}
+function setBtn(on){const b=$('#rd');if(b)b.textContent=on?'⏸ Pausar lectura':'🔊 Escuchar la teoría'}
+function toggleRead(mi){
+ if(!('speechSynthesis' in window)){alert('Tu navegador no tiene voz. Puedes leer la teoría en pantalla.');return}
+ if(reading){stopV();setBtn(false)}else{reading=true;setBtn(true);speechSynthesis.cancel();say(ri,mi)}
+}
+
+/* Pantallas */
+function hud(){
+ $('#hud').innerHTML=S.name?`<div class="hud"><span>${S.av} ${S.name}</span><span class="${''}" id="pt">⭐ <b>${S.pts}</b></span><span>🔥 <b>${S.streak}</b></span></div>`:'';
+}
+function confetti(){for(let i=0;i<28;i++){const c=document.createElement('span');c.className='cf';c.textContent=['🎉','⭐','🌿','🦜','✨'][i%5];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+
+function login(){
+ hud();
+ app.innerHTML=`<div class="card"><div class="big">🌎🦜🌿🐆🦙</div><h1 class="hero" style="background:linear-gradient(90deg,#ff6b6b,#e8a800,#2f9e6b,#339af0,#845ef7);-webkit-background-clip:text;background-clip:text;color:transparent">Expedición Biogeografía</h1><label>Tu nombre<input id="nm" maxlength="40" placeholder="Escribe tu nombre aquí" autocomplete="name"></label><p class="tag">Elige tu avatar</p><div class="avs">${AV.map((a,i)=>`<button class="av ${i?'':'sel'}" data-a="${a}">${a}</button>`).join('')}</div><div id="er" class="tag"></div><button class="go" id="st">¡Comenzar la aventura!</button></div>`;
+ let av=AV[0];app.querySelectorAll('.av').forEach(b=>b.onclick=()=>{app.querySelectorAll('.av').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');av=b.dataset.a});
+ $('#st').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#er').textContent='Escribe tu nombre para empezar.';return}S.name=n;S.av=av;music();hub()};
+}
+
+function hub(){
+ stopV();mode='fun';hud();
+ const all=S.done.length==M.length;
+ app.innerHTML=`<div class="card"><h2>Hola, ${S.name}</h2><p>Elige tu siguiente misión. Cada una tiene teoría narrada y juegos.</p></div><div class="mods">${M.map((m,i)=>{const d=S.done.includes(i),l=i>S.done.length;return `<button class="mod ${d?'done':''} ${l?'lock':''}" data-i="${i}" ${l?'disabled':''} style="border-left:14px solid ${COL[i]};background:${d?'#e8fbef':COL[i]+'26'}"><i>${l?'🔒':d?'✅':m.i}</i><h3>${i+1}. ${m.t}</h3></button>`}).join('')}</div>${all?'<div class="row" style="justify-content:center"><button class="go" id="rs">🏆 Ver mi resultado</button></div>':''}`;
+ app.querySelectorAll('.mod').forEach(b=>b.onclick=()=>theory(+b.dataset.i));
+ if(all)$('#rs').onclick=final;
+}
+
+function theory(mi){
+ const m=M[mi];ri=0;mode='soft';hud();
+ app.innerHTML=`<div class="card"><div class="ban" style="background:${COL[mi]}"><h2>${m.i} ${m.t}</h2><span>${SC[mi]}</span></div><div class="tag">Misión ${mi+1} · Teoría</div>${m.th.map((t,j)=>`<div class="pp"><span class="pi">${PI[mi][j]}</span>${t}</div>`).join('')}<div class="row"><button class="go alt" id="rd">🔊 Escuchar la teoría</button><button class="go" id="pl">🎮 ¡A jugar!</button></div></div>`;
+ $('#rd').onclick=()=>toggleRead(mi);
+ $('#pl').onclick=()=>{stopV();mode='fun';QS=sh(m.q);quiz(mi,0)};
+ setTimeout(()=>{if(!reading)toggleRead(mi)},400);
+}
+
+function award(ok,left){
+ if(ok){S.streak++;S.best=Math.max(S.best,S.streak);const p=Math.round(500+500*left/20)+50*Math.min(S.streak-1,5);S.pts+=p;return p}
+ S.streak=0;return 0;
+}
+
+function quiz(mi,qi){
+ const m=M[mi],q=QS[qi];if(!q){if(!S.done.includes(mi))S.done.push(mi);confetti();return hub()}
+ hud();if(q.k=='mt')return match(mi,qi,q);
+ let o,a;
+ if(q.k=='tf'){const f=Math.random()<.5;o=f?['✘ Falso','✔ Verdadero']:['✔ Verdadero','✘ Falso'];a=f?(q.a?1:0):(q.a?0:1)}else{const ix=sh(q.o.map((_,i)=>i));o=ix.map(i=>q.o[i]);a=ix.indexOf(q.a)}
+ let left=20;
+ app.innerHTML=`<div class="card"><div class="ban" style="background:${COL[mi]}"><b>${m.i} ${m.t}</b><b>Pregunta ${qi+1} de ${QS.length}</b></div><div class="qi">${q.im}</div><div class="bar"><i id="tb"></i></div><h2>${q.q}</h2><div class="opts n${o.length}">${o.map((x,i)=>`<button class="op c${i}" data-i="${i}"><b>${'▲◆●■'[i]}</b>${x}</button>`).join('')}</div><div id="fb"></div></div>`;
+ const fin=i=>{clearInterval(tm);const ok=i==a,p=award(ok,left);S.tot++;if(ok)S.cor++;hud();
+  app.querySelectorAll('.op').forEach((b,j)=>{b.disabled=true;b.classList.add(j==a?'good':'bad')});
+  if(ok){confetti();$('#pt').classList.add('pop')}
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${i<0?'⏰ Se acabó el tiempo.':ok?`¡Correcto! +${p} puntos`:'Fallaste: no puedes avanzar hasta superar la misión. ¡Repasa la teoría!'}</b><br>${q.e}<div class="row"><button class="go" id="nx">${ok?'Siguiente':'🔁 Repasar e intentar de nuevo'}</button></div></div>`;
+  $('#nx').onclick=()=>ok?quiz(mi,qi+1):theory(mi)};
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>fin(+b.dataset.i));
+ tm=setInterval(()=>{left-=.1;$('#tb').style.width=Math.max(left,0)*5+'%';if(left<=0)fin(-1)},100);
+}
+
+function match(mi,qi,q){
+ let sel=null,ok=0,miss=0;const R=sh(q.p.map((p,i)=>[p[1],i])),L=sh(q.p.map((p,i)=>[p[0],i]));
+ app.innerHTML=`<div class="card"><div class="ban" style="background:${COL[mi]}"><b>${M[mi].i} ${M[mi].t}</b><b>Pregunta ${qi+1} de ${QS.length}</b></div><div class="qi">${q.im}</div><h2>${q.q}</h2><p>Toca un elemento de la izquierda y luego su pareja.</p><div class="mt"><div>${L.map(r=>`<button class="mb l" data-i="${r[1]}">${r[0]}</button>`).join('')}</div><div>${R.map(r=>`<button class="mb r" data-i="${r[1]}">${r[0]}</button>`).join('')}</div></div><div id="fb"></div></div>`;
+ app.querySelectorAll('.mb').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('ok'))return;
+  if(b.classList.contains('l')){app.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;return}
+  if(!sel)return;
+  if(sel.dataset.i==b.dataset.i){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');S.pts+=150;S.streak++;S.best=Math.max(S.best,S.streak);ok++;hud();
+   if(ok==q.p.length){S.tot++;if(!miss){S.cor++;confetti()}$('#fb').innerHTML=`<div class="fb ${miss?'no':'ok'}"><b>${miss?'Tuviste errores: debes repasar la teoría para avanzar.':'¡Todas las parejas correctas!'}</b><div class="row"><button class="go" id="nx">${miss?'🔁 Repasar e intentar de nuevo':'Siguiente'}</button></div></div>`;$('#nx').onclick=()=>miss?theory(mi):quiz(mi,qi+1)}}
+  else{miss++;S.streak=0;hud();b.classList.add('shake');sel.classList.remove('sel');setTimeout(()=>b.classList.remove('shake'),350)}
+  sel=null});
+}
+
+function final(){
+ const pc=Math.round(100*S.cor/Math.max(S.tot,1)),rank=pc>=85?'Explorador/a legendario/a 🏆':pc>=60?'Explorador/a experto/a 🥈':'Explorador/a en camino 🥉';
+ hud();confetti();
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="big">🎓</div><h1 class="hero">¡Expedición completa!</h1><h2>${S.av} ${S.name}</h2><h2>${rank}</h2><p style="font-size:20px">⭐ <b>${S.pts}</b> puntos<br>🎯 ${S.cor} de ${S.tot} preguntas perfectas (${pc}%)<br>🔥 Mejor racha: ${S.best}</p><p>Producto final: dibuja tu mapa biogeográfico de Bolivia con Amazonía, Yungas, Chaco, Pantanal y Altiplano.</p><button class="go" id="rp">Jugar otra vez</button></div>`;
+ $('#rp').onclick=()=>{Object.assign(S,{pts:0,streak:0,best:0,done:[],cor:0,tot:0});hub()};
+}
+login();
+</script>
+</body>
+</html>
